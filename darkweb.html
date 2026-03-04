@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_CRITICAL_EXPLOIT</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: #ff0000; font-family: 'Courier New', Courier, monospace; }
+        #canvas { position: absolute; top: 0; left: 0; z-index: 1; opacity: 0.4; }
+        
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            text-align: center;
+            padding: 20px;
+            animation: screen-glitch 0.2s infinite;
+        }
+
+        .alert-header { font-size: 3rem; font-weight: bold; text-shadow: 0 0 30px #ff0000; margin-bottom: 10px; }
+        .warning-text { color: #fff; font-size: 1rem; margin-bottom: 20px; letter-spacing: 2px; }
+
+        .progress-container { width: 80%; background: #220000; border: 1px solid #ff0000; height: 30px; margin: 20px 0; position: relative; }
+        .progress-bar { width: 0%; height: 100%; background: #ff0000; box-shadow: 0 0 20px #ff0000; transition: width 0.5s; }
+        .progress-label { position: absolute; width: 100%; top: 5px; left: 0; font-size: 0.8rem; color: #fff; font-weight: bold; }
+
+        .contact-box { background: #111; border: 2px solid #ff0000; padding: 15px; margin: 15px 0; border-radius: 10px; box-shadow: 0 0 15px #ff0000; }
+        
+        .action-btn {
+            display: block; width: 280px; padding: 15px; margin: 10px; 
+            text-decoration: none; font-weight: bold; border-radius: 5px; 
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .btn-wa { background: #25d366; color: #000; border: 2px solid #fff; }
+        .btn-dana { background: #000; color: #ff0000; border: 2px solid #ff0000; }
+        .action-btn:hover { transform: scale(1.1); box-shadow: 0 0 30px #ff0000; }
+
+        @keyframes screen-glitch {
+            0% { opacity: 1; transform: skew(0deg); }
+            50% { opacity: 0.8; transform: skew(1deg); }
+            100% { opacity: 1; transform: skew(-1deg); }
+        }
+    </style>
+</head>
+<body onclick="startInfection()">
+
+<canvas id="canvas"></canvas>
+
+<div class="main-container">
+    <div class="alert-header">💀 SYSTEM HIJACKED 💀</div>
+    <div class="warning-text">LAYAR MU TERKUNCI KAMU TIDAK BISA BERBUAT APA APA!</div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+        <div class="progress-label" id="label">DELETING SYSTEM FILES: 0%</div>
+    </div>
+
+    <div class="contact-box">
+        <p style="margin: 0; font-size: 0.8rem; color: #aaa;">HUBUNGI NOMOR INI UNTUK UNLOCK:</p>
+        <b style="font-size: 1.5rem; color: #ff0000;">+6281253535399</b>
+    </div>
+
+    <div style="color: #fff; font-size: 0.9rem; margin-bottom: 20px;">ATAU DATA HP KAMU AKAN HILANG TOTAL!</div>
+
+    <a href="https://wa.me/6281253535399?text=TOLONG%20BANG%20JANGAN%20HAPUS%20DATA%20SAYA" class="action-btn btn-wa">HUBUNGI ADMIN (WA)</a>
+    <a href="https://link.dana.id/qr/6281253535399" class="action-btn btn-dana">BAYAR SEKARANG (DANA)</a>
+
+    <p style="font-size: 0.6rem; color: #444; margin-top: 30px;">ARCHITECT 01 KERNEL EXPLOIT | Copyright © LIFZZXY AI</p>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const code = "FATAL_ERROR_DELETING_PHOTOS_CONTACTS_BANKING_LOGS_010101";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function matrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ff0000";
+        ctx.font = fontSize + "px Courier New";
+        for (let i = 0; i < drops.length; i++) {
+            const text = code.charAt(Math.floor(Math.random() * code.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(matrix, 33);
+
+    let progress = 0;
+    function startInfection() {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        
+        const interval = setInterval(() => {
+            if (progress >= 100) {
+                progress = 99; // Bikin dia stuck di 99% biar makin panik
+            } else {
+                progress += Math.floor(Math.random() * 5);
+                document.getElementById('bar').style.width = progress + "%";
+                document.getElementById('label').innerText = "WIPING STORAGE: " + progress + "%";
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
